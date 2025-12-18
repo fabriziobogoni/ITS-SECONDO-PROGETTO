@@ -1,50 +1,43 @@
-/*
-  Heart Animation Sketch
-  
-  This is the default sketch that comes
-  shipped with every UNO R4 WiFi board.
-
-  After the animation (a heart) is complete,
-  the built-in LED blinks infinitely.
-
-  No additional circuit required.
-
-  created 26 Jun 2023
-  by Martino Facchin
-
-  See the full documentation here:
-  https://docs.arduino.cc/tutorials/uno-r4-wifi/led-matrix
-*/
-
-
-// include the LED Matrix library from the Uno R4 core:
+// TextAnimation works only when ArduinoGraphics is installed and used.
+// ArduinoGraphics is an external library and needs to be installed using
+// Library Manager.
+// To use ArduinoGraphics APIs, please include BEFORE Arduino_LED_Matrix
+#include "ArduinoGraphics.h"
 #include "Arduino_LED_Matrix.h"
-// make an instance of the library:
+
 ArduinoLEDMatrix matrix;
-//include the "animation.h" header file that stores the frames for the animation 
-#include "animation.h"
 
 void setup() {
-  Serial.begin(115200);
-  //load frames from the animation.h file
-  matrix.loadSequence(frames);
-  // start the matrix
   matrix.begin();
-  
-  // turn on autoscroll to avoid calling next() to show the next frame; the paramenter is in milliseconds
-  // matrix.autoscroll(300);
 
-  //play the animation on the matrix
-  matrix.play(true);
+  matrix.beginDraw();
 
-  //define LED_BUILTIN as an output
-  pinMode(LED_BUILTIN, OUTPUT);
+  matrix.stroke(0xFFFFFFFF);
+  matrix.textScrollSpeed(100);
+
+  const char text[] = "  UNO r4  ";
+  matrix.textFont(Font_4x6);
+  matrix.beginText(0, 1, 0xFFFFFF);
+  matrix.println(text);
+  matrix.endText(SCROLL_LEFT);
+
+  matrix.endDraw();
 }
 
 void loop() {
-  //blinks the built-in LED every second
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(1000);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(1000);
+
+  // Make it scroll!
+  matrix.beginDraw();
+
+  matrix.stroke(0xFFFFFFFF);
+  matrix.textScrollSpeed(100);
+
+  // add the text
+  const char text[] = "Fabrizio Bogoni !!!";
+  matrix.textFont(Font_4x6);
+  matrix.beginText(0, 1, 0xFFFFFF);
+  matrix.println(text);
+  matrix.endText(SCROLL_RIGHT);
+
+  matrix.endDraw();
 }
